@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>PANEL ZONE - Login</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+</head>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif !important;
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+    }
+
+    /* Full Screen Video Background */
+    #bg-video-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background-color: #000;
+    }
+
+    #main-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translateX(-50%) translateY(-50%);
+        object-fit: cover;
+        filter: brightness(0.5) contrast(1.1);
+    }
+
+    /* Smooth Overlay */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+        z-index: -1;
+    }
+
+    /* Floating Particles */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: floatUp 12s infinite linear;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Switch Styling */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(255, 255, 255, 0.2);
+        transition: .4s;
+        border-radius: 34px;
+    }
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 14px; width: 14px;
+        left: 3px; bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #a78bfa; }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Header & Footer Glassmorphism */
+    header {
+        background: rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(15px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: white !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Logo in navbar */
+    .navbar-brand img {
+        height: 40px;
+        width: auto;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    /* Sound Toggle Button */
+    .sound-toggle {
+        position: fixed;
+        top: 80px;
+        right: 15px;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 18px;
+    }
+
+    .sound-toggle:hover {
+        background: rgba(168, 85, 247, 0.3);
+        border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .sound-toggle.muted {
+        color: #ef4444;
+    }
+</style>
+
+<body onclick="startInteraction()">
+
+    <style>
+    /* Professional Glass Navbar */
+    .custom-navbar {
+        background: rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(15px) saturate(180%);
+        -webkit-backdrop-filter: blur(15px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 12px 0;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+        color: white !important;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-brand i {
+        color: #a78bfa !important;
+    }
+
+    .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        padding: 8px 15px !important;
+        border-radius: 8px;
+    }
+
+    .nav-link:hover {
+        color: white !important;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+    }
+
+    /* Professional Dropdown */
+    .dropdown-menu-custom {
+        background: rgba(20, 10, 40, 0.85) !important;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        padding: 10px;
+        margin-top: 15px !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .dropdown-item {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 14px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .dropdown-item i {
+        font-size: 1.1rem;
+        color: #a78bfa;
+    }
+
+    .dropdown-item:hover {
+        background-color: rgba(167, 139, 250, 0.2) !important;
+        color: white !important;
+        transform: translateX(5px);
+    }
+
+    .dropdown-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 8px 0;
+    }
+
+    /* Mobile Toggler */
+    .navbar-toggler {
+        border: none;
+        padding: 0;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+    /* Right Alignment Logic */
+    @media (min-width: 768px) {
+        .user-dropdown {
+            margin-left: auto;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .navbar-collapse {
+            background: rgba(0, 0, 0, 0.8);
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dropdown-menu-custom {
+            position: static !important;
+            float: none;
+            background: transparent !important;
+            border: none;
+            box-shadow: none;
+        }
+    }
+</style>
+
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="PANEL ZONE"> PANEL ZONE
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            </div>
+        </div>
+    </nav>
+</header>    
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle muted" id="soundToggle" title="Unmute Video" onclick="event.stopPropagation();">
+        <i class="bi bi-volume-mute-fill"></i>
+    </div>
+
+    <div id="bg-video-container">
+        <video id="main-video" autoplay muted playsinline loop>
+            <source src="hero.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <main>
+        <div class="container py-4 mb-2">
+
+<style>
+    /* Login Container Fix */
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+    }
+
+    /* Ultra Glass Effect */
+    .card {
+        background: rgba(255, 255, 255, 0.07) !important;
+        backdrop-filter: blur(15px) saturate(160%);
+        -webkit-backdrop-filter: blur(15px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        max-width: 380px;
+        width: 100%;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .card-header {
+        background-color: transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        text-align: center;
+        font-size: 26px;
+        font-weight: 700;
+        padding: 25px 0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .card-body {
+        padding: 30px 25px;
+    }
+
+    /* Label with icon */
+    .label-icon {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .label-icon i {
+        color: #a78bfa;
+        font-size: 14px;
+    }
+
+    .label-icon label {
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    /* ===== CRITICAL FIX: Transparent Inputs with Auto-fill Support ===== */
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 40px 12px 15px;
+        font-size: 15px;
+        width: 100%;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+    }
+
+    /* Fix for Chrome/Edge/Safari auto-fill - KEEP TRANSPARENT */
+    .form-control:-webkit-autofill,
+    .form-control:-webkit-autofill:hover,
+    .form-control:-webkit-autofill:focus,
+    .form-control:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.08) inset !important;
+        -webkit-text-fill-color: white !important;
+        caret-color: white !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Firefox auto-fill fix */
+    .form-control:-moz-autofill,
+    .form-control:-moz-autofill-preview {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        color: white !important;
+        box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.08) inset !important;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+        border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    /* License Key Input Special Styling */
+    .license-input {
+        background-color: rgba(251, 191, 36, 0.1) !important;
+        border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+
+    .license-input:focus {
+        background-color: rgba(251, 191, 36, 0.15) !important;
+        border-color: rgba(251, 191, 36, 0.6) !important;
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.2) !important;
+    }
+
+    .license-input::placeholder {
+        color: rgba(251, 191, 36, 0.5) !important;
+    }
+
+    .license-label {
+        color: #fbbf24 !important;
+    }
+
+    .license-label i {
+        color: #fbbf24 !important;
+    }
+
+    /* White Glossy Button */
+    .btn-login {
+        background: linear-gradient(45deg, #ffffff, #e0e0e0);
+        color: #1a0b2e;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 800;
+        width: 100%;
+        border: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        margin-top: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        cursor: pointer;
+    }
+
+    .btn-login:hover {
+        background-color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Password toggle button styles */
+    .password-wrapper {
+        position: relative;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+        font-size: 18px;
+        z-index: 10;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .toggle-password:hover {
+        color: #a78bfa;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    /* Remove default password eye from browser */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+        display: none;
+    }
+
+    .forgot-password, .register-link {
+        color: #a78bfa;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    .forgot-password:hover, .register-link:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+    .after-card {
+        color: white !important;
+        margin-top: 10px;
+    }
+
+    .after-card a {
+        color: #ffffff !important;
+        background: rgba(167, 139, 250, 0.3);
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-decoration: none;
+        border: 1px solid rgba(167, 139, 250, 0.5);
+        font-weight: bold;
+        transition: all 0.2s;
+    }
+
+    .after-card a:hover {
+        background: rgba(167, 139, 250, 0.5);
+        text-decoration: none;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* Custom Checkbox */
+    .custom-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .custom-checkbox input {
+        display: none;
+    }
+
+    .custom-checkbox .checkmark {
+        width: 18px;
+        height: 18px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+        display: inline-block;
+        position: relative;
+        transition: all 0.2s;
+    }
+
+    .custom-checkbox input:checked + .checkmark {
+        background: #a78bfa;
+        border-color: #a78bfa;
+    }
+
+    .custom-checkbox input:checked + .checkmark::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .custom-checkbox:hover .checkmark {
+        border-color: #a78bfa;
+    }
+
+    .custom-checkbox .label-text {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* Register Text - Same Line Fix */
+    .register-text {
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .register-text span {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+        .card {
+            max-width: 100%;
+        }
+        .card-header {
+            font-size: 22px;
+        }
+        .form-control {
+            padding: 10px 35px 10px 12px;
+        }
+        .toggle-password {
+            right: 10px;
+        }
+        .register-text {
+            white-space: normal;
+        }
+        .sound-toggle {
+            top: 75px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="login-container">
+    <div class="col-lg-4 col-md-6">
+
+        <!-- LOGIN CARD -->
+        <div class="card shadow-lg" id="loginCard">
+            <div class="card-header">SIGN IN</div>
+            <div class="card-body">
+                <form id="loginForm">
+                    <!-- Username -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-person-fill"></i>
+                            <label for="username">Username</label>
+                        </div>
+                        <input type="text" class="form-control" name="username" id="username" placeholder="Enter username" autocomplete="username" required minlength="4">
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-lock-fill"></i>
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Enter password" autocomplete="current-password" required minlength="6">
+                            <button type="button" class="toggle-password" id="togglePasswordBtn">
+                                <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="stay_log" value="yes">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">
+                            <i class="bi bi-question-circle"></i> Forgot?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="bi bi-box-arrow-in-right"></i> Login Now
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0 register-text">
+                            <span>Don't have an account?</span>
+                            <a href="#" class="register-link ms-1" onclick="showRegister(event)">
+                                <i class="bi bi-person-plus"></i> Register here
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- REGISTER CARD (Hidden) -->
+        <div class="card shadow-lg register-form" id="registerCard" style="display:none;">
+            <div class="card-header">REGISTER</div>
+            <div class="card-body">
+                <form id="registerForm">
+                    <!-- Username -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-person-fill"></i>
+                            <label for="regUsername">Username</label>
+                        </div>
+                        <input type="text" class="form-control" name="regUsername" id="regUsername" placeholder="Choose username" required minlength="4">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                            <label for="regEmail">Email</label>
+                        </div>
+                        <input type="email" class="form-control" name="regEmail" id="regEmail" placeholder="Enter email" required>
+                    </div>
+
+                    <!-- License Key -->
+                    <div class="form-group">
+                        <div class="label-icon license-label">
+                            <i class="bi bi-key-fill"></i>
+                            <label for="licenseKey">License Key <span style="color:#ef4444">*</span></label>
+                        </div>
+                        <input type="text" class="form-control license-input" name="licenseKey" id="licenseKey" placeholder="Enter your license key" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-lock-fill"></i>
+                            <label for="regPassword">Password</label>
+                        </div>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control" name="regPassword" id="regPassword" placeholder="Create password" required minlength="6">
+                            <button type="button" class="toggle-password" id="toggleRegPasswordBtn">
+                                <i class="bi bi-eye-slash" id="toggleRegIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <div class="label-icon">
+                            <i class="bi bi-lock-fill"></i>
+                            <label for="regPasswordConfirm">Confirm Password</label>
+                        </div>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control" name="regPasswordConfirm" id="regPasswordConfirm" placeholder="Confirm password" required minlength="6">
+                            <button type="button" class="toggle-password" id="toggleRegConfirmBtn">
+                                <i class="bi bi-eye-slash" id="toggleRegConfirmIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="bi bi-person-plus"></i> Register Now
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0 register-text">
+                            <span>Already have an account?</span>
+                            <a href="#" class="register-link ms-1" onclick="showLogin(event)">
+                                <i class="bi bi-box-arrow-in-right"></i> Login here
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center after-card">
+            <small>
+                <i class="bi bi-telegram"></i> DM TO BUY PANEL :-
+                <a href="https://telegram.me/ABHISHEKXMODS">@ABHISHEKXMODS</a>
+            </small>
+        </p>
+    </div>
+</div>
+
+<script>
+// Password toggle
+document.addEventListener('DOMContentLoaded', function() {
+    // Login password toggle
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            }
+        });
+    }
+
+    // Register password toggle
+    const regPasswordInput = document.getElementById('regPassword');
+    const toggleRegBtn = document.getElementById('toggleRegPasswordBtn');
+    const toggleRegIcon = document.getElementById('toggleRegIcon');
+
+    if (toggleRegBtn && regPasswordInput) {
+        toggleRegBtn.addEventListener('click', function() {
+            if (regPasswordInput.type === 'password') {
+                regPasswordInput.type = 'text';
+                toggleRegIcon.classList.remove('bi-eye-slash');
+                toggleRegIcon.classList.add('bi-eye');
+            } else {
+                regPasswordInput.type = 'password';
+                toggleRegIcon.classList.remove('bi-eye');
+                toggleRegIcon.classList.add('bi-eye-slash');
+            }
+        });
+    }
+
+    // Register confirm password toggle
+    const regConfirmInput = document.getElementById('regPasswordConfirm');
+    const toggleRegConfirmBtn = document.getElementById('toggleRegConfirmBtn');
+    const toggleRegConfirmIcon = document.getElementById('toggleRegConfirmIcon');
+
+    if (toggleRegConfirmBtn && regConfirmInput) {
+        toggleRegConfirmBtn.addEventListener('click', function() {
+            if (regConfirmInput.type === 'password') {
+                regConfirmInput.type = 'text';
+                toggleRegConfirmIcon.classList.remove('bi-eye-slash');
+                toggleRegConfirmIcon.classList.add('bi-eye');
+            } else {
+                regConfirmInput.type = 'password';
+                toggleRegConfirmIcon.classList.remove('bi-eye');
+                toggleRegConfirmIcon.classList.add('bi-eye-slash');
+            }
+        });
+    }
+
+    const inputs = document.querySelectorAll('.form-control');
+    inputs.forEach(input => {
+        if (input.value && input.matches && input.matches(':autofill')) {
+            input.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+        }
+    });
+});
+
+// Form switch functions
+function showRegister(e) {
+    e.preventDefault();
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('registerCard').style.display = 'block';
+}
+
+function showLogin(e) {
+    e.preventDefault();
+    document.getElementById('registerCard').style.display = 'none';
+    document.getElementById('loginCard').style.display = 'block';
+}
+
+// Prevent form submit for demo
+document.getElementById('loginForm').addEventListener('submit', e => e.preventDefault());
+document.getElementById('registerForm').addEventListener('submit', e => e.preventDefault());
+</script>
+
+        </div>
+    </main>
+
+    <footer class="py-3 text-white mt-auto">
+        <div class="container text-center">
+            <small class="text-white-50">&copy; 2026 - <span class="text-white">PANEL ZONE</span></small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.1.0/sweetalert2.all.min.js"></script>
+
+    <script>
+        // --- Video Logic ---
+        const videoPlayer = document.getElementById('main-video');
+        let isMuted = true;
+
+        // Sound on click function
+        function startInteraction() {
+            if (videoPlayer.muted) {
+                videoPlayer.muted = false;
+                videoPlayer.volume = 0.5;
+                videoPlayer.play();
+                isMuted = false;
+                updateSoundIcon();
+                console.log("Sound enabled and playing.");
+            }
+        }
+
+        // Sound toggle button
+        const soundToggle = document.getElementById('soundToggle');
+        soundToggle.addEventListener('click', function() {
+            isMuted = !isMuted;
+            videoPlayer.muted = isMuted;
+            updateSoundIcon();
+            if (!isMuted && videoPlayer.paused) {
+                videoPlayer.play();
+            }
+        });
+
+        function updateSoundIcon() {
+            if (isMuted) {
+                soundToggle.innerHTML = '<i class="bi bi-volume-mute-fill"></i>';
+                soundToggle.classList.add('muted');
+                soundToggle.title = 'Unmute';
+            } else {
+                soundToggle.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
+                soundToggle.classList.remove('muted');
+                soundToggle.title = 'Mute';
+            }
+        }
+
+        // Auto-play fallback
+        window.addEventListener('load', function() {
+            videoPlayer.play().catch(function(e) {
+                console.log('Autoplay blocked, waiting for interaction...');
+            });
+        });
+
+        // --- Particles Creation ---
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 35; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+            particle.style.width = (Math.random() * 4 + 1) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
